@@ -1,17 +1,24 @@
-# GamificationAll MóduloPredial — site oficial
+# GamificationAll MóduloPredial v1.0.0
 
-Site estático em HTML, CSS e JavaScript. Não exige npm ou dependências.
+Site oficial estático. A página inicial oferece os downloads do GitHub Releases e acesso à build WebGL em `/jogar/`.
 
-## Testar
-Extraia o ZIP e abra index.html no navegador.
+## Teste local
 
-## Publicar na Vercel
-1. Crie um repositório no GitHub e envie o conteúdo desta pasta (index.html na raiz).
-2. Na Vercel, selecione Add New > Project e importe o repositório.
-3. Use Framework Preset: Other. Deixe Build Command vazio e Output Directory padrão. Clique em Deploy.
-4. A Vercel fornecerá o endereço do site.
+Sirva esta pasta por HTTP. Para testar o jogo, o servidor deve aplicar os cabeçalhos de `vercel.json`. Abra a página inicial, selecione **Jogar no navegador** e aguarde o menu do jogo. As três respostas `.br` devem trazer `Content-Encoding: br`, com os tipos MIME indicados abaixo.
 
-## Inserir os links finais
-Edite config.js. Preencha downloadUrl com o endereço público do arquivo do jogo, browserUrl com o endereço da build WebGL hospedada e gameplayUrl com um link do YouTube ou MP4. Para MP4, altere gameplayType para "mp4". Envie as alterações ao GitHub para atualizar a publicação.
+| Arquivo | Content-Type |
+| --- | --- |
+| `WebGL.framework.js.br` | `application/javascript` |
+| `WebGL.wasm.br` | `application/wasm` |
+| `WebGL.data.br` | `application/octet-stream` |
+| `WebGL.loader.js` | `application/javascript`, sem `Content-Encoding: br` |
 
-A build Unity WebGL deve ser exportada e hospedada separadamente com a configuração de compressão e cabeçalhos adequada. Este site não inclui o executável nem a build WebGL. Para downloads grandes, prefira um serviço de distribuição de arquivos ou releases do GitHub. As capturas atuais são de desenvolvimento e podem ser substituídas na pasta assets mantendo os nomes.
+## Publicação após aprovação
+
+Atualize a pasta `modulopredial-site` do repositório existente. Na Vercel, mantenha essa pasta como **Root Directory**, **Framework Preset** em **Other**, comando de build vazio e diretório de saída padrão. São os arquivos extraídos em `jogar/` que devem ser hospedados. Os ZIPs do Windows e macOS são servidos pelo GitHub Releases.
+
+Valide uma implantação de preview antes de promover para produção. Confira o menu do WebGL, o retorno ao site e os cabeçalhos de `/jogar/Build/` no domínio HTTPS. [Configuração da Vercel](https://vercel.com/docs/project-configuration/vercel-json)
+
+## Vídeo de gameplay
+
+Em `config.js`, preencha `gameplayUrl` e defina `gameplayType` como `youtube` ou `mp4`. Com a URL vazia, a seção mantém o espaço de gameplay em breve.
