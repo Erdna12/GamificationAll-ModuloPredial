@@ -1,5 +1,5 @@
-// Preencha quando o vídeo oficial estiver disponível.
+// Vídeo oficial do MóduloPredial v1.0.0.
 window.GAME_CONFIG = {
-  gameplayUrl: "",
+  gameplayUrl: "https://youtu.be/tzBG18sBQW0",
   gameplayType: "youtube" // "youtube" ou "mp4"
 };
