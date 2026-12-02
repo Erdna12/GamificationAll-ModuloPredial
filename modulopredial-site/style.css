@@ -2,3 +2,19 @@
 .platforms .platform-note{margin:12px auto 0;max-width:32ch}.platforms article{min-width:0}@media(max-width:740px){.platforms{grid-template-columns:1fr;max-width:430px}}
 
 .video:has(iframe){aspect-ratio:16/9;min-height:0}
+
+#artigo-cientifico { scroll-margin-top: 85px; }
+@media (max-width: 850px) {
+  header { flex-wrap: wrap; row-gap: 6px; }
+  header nav {
+    display: flex;
+    order: 1;
+    flex: 0 0 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    column-gap: clamp(10px, 4vw, 24px);
+    row-gap: 0;
+  }
+  header nav a { display: flex; align-items: center; min-height: 44px; }
+  #artigo-cientifico { scroll-margin-top: 145px; }
+}
